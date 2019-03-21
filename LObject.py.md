@@ -1,6 +1,6 @@
 ### Notes
 
-Similar to LBoard.py, I assign a single value to each region_key, resulting in
+Similar to [[LBoard.py]], I assign a single value to each region_key, resulting in
 
 `region = {'region_key' : 'icon'}`
 
