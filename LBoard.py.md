@@ -19,4 +19,4 @@ It might be more interesting to assign to a list of content so that you can have
 
 `region = {"square 1" : ["Goblin", "Carpet Room"]}`
 
-To keep in mind for later!
+To keep in mind for later, also for [[LObject.py]]
