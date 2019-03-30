@@ -2,7 +2,7 @@ Monsters can have customized fight values.
 Monster stat tags can be found in quest books, single quests and icon packs.
 Most of it is optional. The minimum tag you can use is this one:
 
-`<monsterstats 
+`<monsterstat 
  attack="3"
  defend="4"
  de_symbol="Walrus"
@@ -14,7 +14,7 @@ Most of it is optional. The minimum tag you can use is this one:
 
 There are lots of optional stats you can define; so the maximum tag is this one:
 
-`<monsterstats 
+`<monsterstat 
  attack="3"
  at_symbol="Skull"
  at_number="1"
