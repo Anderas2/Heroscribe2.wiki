@@ -31,8 +31,11 @@ There are lots of optional stats you can define; so the maximum tag is this one:
  move="10"
  body="5"
  mind="4"
+ specialrule = "Put your special rule text here"
  heroscribe_symbol_id="my_icon_id"/>`
 
+
+All of the values are case insensitive, except for the name and the heroscribe symbol id.
 
 ### Attack and defense
 `attack` and `defend` stats.
@@ -106,7 +109,13 @@ The effects of diagonal and ranged are depending on the room and the number of m
 `de_reroll=""` if the roll for defense has a reroll option, put it here. Same options as at_reroll. **not yet implemented**
 
 ### other options
- `list_of_spells=""` If the monster attacks with at_options "spells", then here is the place to put a comma separated list of spell IDs. For simulation purposes, those spells will be used by the questimator in the order of their damage potential, descending.  **Not yet implemented**
+ `list_of_spells=""` If the monster attacks with at_options "spells", then here is the place to put a comma separated list of spell IDs. The spells will be shown in the Monster statline. 
+
+For simulation purposes, those spells will be used by the questimator in the order of their damage potential, descending.  **simulation not yet implemented**
+
+
+`specialrule=""` This represents a free text that you an use to describe the special rules of your monster. It will be used in the monster chart at the end of the quest book and directly in the quest text.
+
 
  `type=""` put as many comma separated tags here as you like. This helps filtering the monster list in the editor; it also helps targeting for some ingame effects (_"All Orcs roll one defense die more until next turn"_)
 Tags used today are: Green, Undead Chaos, Demon, Human, Special, Ogre, Sorcerer, Hero, Ice, Boss, Man-at-Arms, Elf, Beast, Soldier, Dragon, Golem, Skaven, Troll, Sorcerer, Beast, Dwarf, Base, KK, Rotlw, ATOH, WOM (or woz), BQP, DarkCompany, EQP.
