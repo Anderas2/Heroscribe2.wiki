@@ -21,14 +21,10 @@ There are lots of optional stats you can define; so the maximum tag is this one:
  at_dmg_type=""
  at_reroll=""
  at_options=""
- 
-
  defend="4"
  de_symbol="Walrus"
  de_options=""
  de_reroll=""
-
-
  list_of_spells=""
  type="undead"
  name="Monster Lych"
