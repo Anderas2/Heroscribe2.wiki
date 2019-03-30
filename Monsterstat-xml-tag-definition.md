@@ -94,8 +94,8 @@ if it will be implemented, it can have those values. "a" meaning one die, "all" 
 * reroll all walruses
 * reroll all dice
 
-`at_options=""` If omitted, the model can deal a normal attack. Possible options are "diagonal", "ranged" (both implemented); "spells", "gang", "steal" (not yet implemented).
-The effects of diagonal and ranged are depending on the room and the number of monsters in the room. Generally they allow more monsters to attack during each turn.
+`at_options=""` If omitted, the model can deal a normal attack. Possible options are **"diagonal"**, **"ranged"** (both implemented); "spells", "gang", "steal" (not yet implemented).
+The effects of **diagonal** and **ranged** are depending on the room geometry and the number of monsters in the room. Generally they allow more monsters to attack during each turn.
 
 ### Defending Model options
 `de_options=""` if omitted, the model defends normally. Possible options are "Master", "Guardian", "Phalanx", "immune".
