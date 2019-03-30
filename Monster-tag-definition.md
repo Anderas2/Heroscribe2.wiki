@@ -78,7 +78,7 @@ Possible values for these are: "Skull" for the skull,
 
 `at_dmg_type=""` Some effects deal "fire" damage or "ice" or "poison" damage. Completely optional, not taken into account anywhere except on some game cards ("this potion heals 2 BP of damage from poison"). If you want to put a keyword here, "fire", "ice", "air", "magic" and "poison" are good choices.
 
- `at_reroll=""` Some models can reroll certain results.** This is not yet implemented.**
+ `at_reroll=""` Some models can reroll certain results. ** This is not yet implemented.**
 if it will be implemented, it can have those values. "a" meaning one die, "all" meaning all dice meeting the condition.
 
 * reroll a success
