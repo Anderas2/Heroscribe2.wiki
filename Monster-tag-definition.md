@@ -93,9 +93,22 @@ if it will be implemented, it can have those values. "a" meaning one die, "all" 
 * reroll all walruses
 * reroll all dice
 
-`at_options=""` If omitted, the monster can deal a normal attack. Possible options are "diagonal", "ranged" (both implemented); "spells", "gang", "steal" (not yet implemented).
+`at_options=""` If omitted, the model can deal a normal attack. Possible options are "diagonal", "ranged" (both implemented); "spells", "gang", "steal" (not yet implemented).
 The effects of diagonal and ranged are depending on the room and the number of monsters in the room. Generally they allow more monsters to attack during each turn.
 
 ### Defending Model options
-`de_options=""`
-`de_reroll=""`
+`de_options=""` if omitted, the model defends normally. Possible options are "Master", "Guardian", "Phalanx", "immune".
+**master** If a single defense die shows the right symbol, all damage is negated.
+**guardian** If two or more defense dice show the right symbol, all damage is negated.
+**phalanx** If two or more models with this keyword are in the same room and fight on the same side and the room allows for sufficient many parallel attacks, then they each get one white defense die more. This assumes that the controlling player is intelligent enough to use this rule to the max. **not yet implemented**
+**"immune:"** and then "fire", "ice", "magic"... all the stuff you can put into at_dmg_type; separated by comma. You can also put "all" and achieve that this monster cannot be killed. As this is unfair, you can add a comma and "except:". The list that follows will be used normally. Example: `immune:all, except:magic` makes a model that can be hurt only by magic. **not yet implemented**
+
+
+`de_reroll=""` if the roll for defense has a reroll option, put it here. Same options as at_reroll. **not yet implemented**
+
+### other options
+ `list_of_spells=""` If the monster attacks with at_options "spells", then here is the place to put a comma separated list of spell IDs. For simulation purposes, those spells will be used by the questimator in the order of their damage potential, descending.  **Not yet implemented**
+
+ `type=""` put as many tags here as you like. This helps filtering the monster list in the editor; it also helps targeting for some ingame effects (_"All Orcs roll one defense die more until next turn"_)
+Tags used today are: Green, Undead Chaos, Demon, Human, Special, Ogre, Sorcerer, Hero, Ice, Boss, Man-at-Arms, Elf, Beast, Soldier, Dragon, Golem, Skaven, Troll, Sorcerer, Beast, Dwarf, Base, KK, Rotlw, ATOH, WOM (or woz), BQP, DarkCompany, EQP.
+Feel free to invent any tag you like - just remember that a tag that you use only once is not a great help.
