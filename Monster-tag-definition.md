@@ -14,7 +14,7 @@ Most of it is optional. The minimum tag you can use is this one:
 
 There are many optional stats you can define; so the maximum tag is this one:
 
-<monsterstats 
+`<monsterstats 
  attack="3"
  at_symbol="Skull"
  at_number="1"
@@ -32,4 +32,4 @@ There are many optional stats you can define; so the maximum tag is this one:
  move="10"
  body="5"
  mind="4"
- heroscribe_symbol_id="Goblin"/>
+ heroscribe_symbol_id="my_icon_id"/>`
