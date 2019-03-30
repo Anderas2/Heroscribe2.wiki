@@ -35,7 +35,7 @@ There are lots of optional stats you can define; so the maximum tag is this one:
  heroscribe_symbol_id="my_icon_id"/>`
 
 
-All of the values are case insensitive, except for the name and the heroscribe symbol id.
+All of the values are case insensitive, except for the name, special rule and the heroscribe_symbol_id.
 
 ### Attack and defense
 `attack` and `defend` stats.
