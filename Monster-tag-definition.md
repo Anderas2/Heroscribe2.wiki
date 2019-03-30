@@ -1,8 +1,8 @@
 Monsters can have customized fight values.
 Monster stat tags can be found in quest books, single quests and icon packs.
 Most of it is optional. The minimum tag you can use is this one:
-`
-<monsterstats 
+
+`<monsterstats 
  attack="3"
  defend="4"
  de_symbol="Walrus"
@@ -12,7 +12,7 @@ Most of it is optional. The minimum tag you can use is this one:
  mind="4"
  heroscribe_symbol_id="my_icon_id"/>`
 
-There are many optional stats you can define; so the maximum tag is this one:
+There are lots of optional stats you can define; so the maximum tag is this one:
 
 `<monsterstats 
  attack="3"
@@ -22,10 +22,13 @@ There are many optional stats you can define; so the maximum tag is this one:
  at_reroll=""
  at_options=""
  
+
  defend="4"
  de_symbol="Walrus"
  de_options=""
  de_reroll=""
+
+
  list_of_spells=""
  type="undead"
  name="Monster Lych"
@@ -34,7 +37,7 @@ There are many optional stats you can define; so the maximum tag is this one:
  mind="4"
  heroscribe_symbol_id="my_icon_id"/>`
 
-In detail:
+
 ### Attack and defense
 `attack` and `defend` stats.
 These are mandatory.
