@@ -121,6 +121,6 @@ For simulation purposes, those spells will be used by the questimator in the ord
 `specialrule=""` This represents a free text that you an use to describe the special rules of your monster. It will be used in the monster chart at the end of the quest book and directly in the quest text.
 
 
- `type=""` put as many comma separated tags here as you like. This helps filtering the monster list in the editor; it also helps targeting for some ingame effects (_"All Orcs roll one defense die more until next turn"_)
+ `type=""` put as many comma separated tags here as you like. This helps filtering the monster list in the editor; it also helps targeting for some ingame effects (_"Undead models are immune to this spell"_)
 Tags used today are: Green, Undead Chaos, Demon, Human, Special, Ogre, Sorcerer, Hero, Ice, Boss, Man-at-Arms, Elf, Beast, Soldier, Dragon, Golem, Skaven, Troll, Sorcerer, Beast, Dwarf, Base, KK, Rotlw, ATOH, WOM (or woz), BQP, DarkCompany, EQP.
 Feel free to invent any tag you like - just remember that a tag that you use only once is not a great help.
