@@ -5,11 +5,10 @@ Most of it is optional. The minimum tag you can use is this one:
 `<monsterstat 
  attack="3"
  defend="4"
- de_symbol="Walrus"
- name="Monster Lych"
  move="10"
  body="5"
  mind="4"
+ name="Monster Lych"
  heroscribe_symbol_id="my_icon_id"/>`
 
 There are lots of optional stats you can define; so the maximum tag is this one:
