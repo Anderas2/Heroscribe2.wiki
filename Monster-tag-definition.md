@@ -62,11 +62,11 @@ Give a number and the model will use that many white dice to roll. You can also 
 ### Name
 mandatory: Give your model a name.
 
-### heroscribe_id
+### heroscribe_symbol_id
 mandatory: Choose a symbol to display this monster on the map.
 
 
-### Symbols
+### Dice Symbols
 Optional: You can define the used symbol in `at_symbol` and `de_symbol`. If nothing is given, for attack the "Skull" will be taken, for defense the "Walrus" (black shield, bunny...).
 
 Possible values for these are: "Skull" for the skull, 
