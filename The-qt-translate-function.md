@@ -22,7 +22,7 @@ that one is understood by pyqt5 and loaded automatically with those lines:
     locale = QtCore.QLocale.system().name()
     qtTranslator = QTranslator()
     if qtTranslator.load("monstereditor_"+locale):
-    app.installTranslator(qtTranslator)
+        app.installTranslator(qtTranslator)
 
 These lines come directly after 
     
