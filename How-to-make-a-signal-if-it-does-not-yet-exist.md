@@ -17,8 +17,7 @@ I use here the "prepared but not implemented" method `mouseReleaseEvent`. It get
     from monster_editor import Ui_Dialog as monstergui
 
 
-    # add a click event to QGraphicsScene
-    # make your own class that contains the wanted event
+    # make your own class that contains the wanted event; with the original as parent
     class myGraphicsScene(QGraphicsScene):
         item_clicked = QtCore.pyqtSignal(object) # click signal
         raise_alert = QtCore.pyqtSignal(object) # custom selfmade signal
