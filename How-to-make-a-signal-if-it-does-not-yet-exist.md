@@ -20,7 +20,7 @@ I use here the "prepared but not implemented" method `mouseReleaseEvent`. It get
     # make your own class that contains the wanted event; with the original as parent
     class myGraphicsScene(QGraphicsScene):
         item_clicked = QtCore.pyqtSignal(object) # click signal
-        raise_alert = QtCore.pyqtSignal(object) # custom selfmade signal
+        message_in_a_bottle = QtCore.pyqtSignal(object) # custom selfmade signal
 
         # initialize selfmade class with parent
         def __init__(self, parent = None):
@@ -34,7 +34,7 @@ I use here the "prepared but not implemented" method `mouseReleaseEvent`. It get
         def mouseReleaseEvent(self, MouseEvent):
             print("Scene Mouse Release detected") # do some selfmade code
             # raise whatever you like. You can also raise the MouseEvent or self...
-            self.raise_alert.emit("scene click released")
+            self.message_in_a_bottle.emit("scene click released")
            
 
 Later, in the "real code", you can connect your selfmade signals to whatever method you
@@ -53,7 +53,12 @@ like - as long as they are sent via "emit" so that others can get them.
             # initialize monster picture
             self.scene_monpic = myGraphicsScene() #use my graphicsscene, not the original one
             self.ui.graphicsView.setScene(self.scene_monpic)
-            self.scene_monpic.raise_alert.connect(self.update_monsterpic)
+            self.scene_monpic.message_in_a_bottle.connect(self.update_monsterpic)
         
         def update_monsterpic(self):
             print("arrived after the click event")
+
+If the signal raises something and the receiving method is not ready to take it (like my "update_monsterpic"); then the data is lost. 
+If I'd rewrite my medhod like this `update_monsterpic(self, message)` then it would receive the message that I sending earlier in the code; in this line: `self.message_in_a_bottle.emit("scene click released")`
+
+This is also the way how to get the mouse data (position, which button, yaddah yaddah) into your own method.
