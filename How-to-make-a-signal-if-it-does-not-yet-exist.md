@@ -42,18 +42,18 @@ like - as long as they are sent via "emit" so that others can get them.
        
 
 
-# define Monster data edit dialog
-class MonsterData(QDialog):
-    def __init__(self, parent = None):
-        super(MonsterData, self).__init__(parent)
+    # define Monster data edit dialog
+    class MonsterData(QDialog):
+        def __init__(self, parent = None):
+            super(MonsterData, self).__init__(parent)
 
-        self.ui = monstergui()
-        self.ui.setupUi(self)
+            self.ui = monstergui()
+            self.ui.setupUi(self)
        
-        # initialize monster picture
-        self.scene_monpic = myGraphicsScene() #use my graphicsscene, not the original one
-        self.ui.graphicsView.setScene(self.scene_monpic)
-        self.scene_monpic.raise_alert.connect(self.update_monsterpic)
+            # initialize monster picture
+            self.scene_monpic = myGraphicsScene() #use my graphicsscene, not the original one
+            self.ui.graphicsView.setScene(self.scene_monpic)
+            self.scene_monpic.raise_alert.connect(self.update_monsterpic)
         
-    def update_monsterpic(self):
-        print("arrived after the click event")
+        def update_monsterpic(self):
+            print("arrived after the click event")
