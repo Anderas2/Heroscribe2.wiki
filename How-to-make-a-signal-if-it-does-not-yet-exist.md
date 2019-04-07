@@ -19,7 +19,7 @@ There is a list of available events under ["protected functions" in the QWidget 
 Second step, make your own class with your wish-for-class as parent and define signals inside.
 I use item_clicked and message_in_a_bottle. Both name are freely choosable.
 
-Important is that the "item_clicked" is then "connected" to ` self.mouseReleaseEvent` in the init method.
+Important is that the "item_clicked" is then "connected" to ` self.mouseReleaseEvent` in the init method; and somewhere in the class, `mouseReleaseEvent` must be defined.
 
 
     class myGraphicsScene(QGraphicsScene):
@@ -33,10 +33,8 @@ Important is that the "item_clicked" is then "connected" to ` self.mouseReleaseE
             # connect mouse click with my own method.
             self.item_clicked.connect(self.mouseReleaseEvent)
 
-        # define my own mouse release method
         def mouseReleaseEvent(self, MouseEvent):
             print("Scene Mouse Release detected") # do whatever selfmade code
-
             # raise whatever you like. You can also raise the MouseEvent or self or nothing...
             self.message_in_a_bottle.emit("scene click released")
            
