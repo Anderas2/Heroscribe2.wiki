@@ -12,12 +12,14 @@ I use here the "prepared but not implemented" method `mouseReleaseEvent`. It get
     from PyQt5.QtWidgets import QApplication
     from PyQt5.QtWidgets import QDialog, QGraphicsScene, QGraphicsView, QGraphicsRectItem
     from PyQt5.QtCore import QRectF, QObject
+    from monster_editor import Ui_Dialog as monstergui # get my pyqt5designer made gui over here
 
-    # get my pyqt5designer made gui over here
-    from monster_editor import Ui_Dialog as monstergui
+Second step, make your own class with your wish-for-class as parent and define signals inside.
+I use item_clicked and message_in_a_bottle. Both name are freely choosable.
+
+Important is that the "item_clicked" is then "connected" to ` self.mouseReleaseEvent` in the init method.
 
 
-    # make your own class that contains the wanted event; with the original as parent
     class myGraphicsScene(QGraphicsScene):
         item_clicked = QtCore.pyqtSignal(object) # click signal
         message_in_a_bottle = QtCore.pyqtSignal(object) # custom selfmade signal
@@ -32,13 +34,15 @@ I use here the "prepared but not implemented" method `mouseReleaseEvent`. It get
 
         # define my own mouse release method
         def mouseReleaseEvent(self, MouseEvent):
-            print("Scene Mouse Release detected") # do some selfmade code
-            # raise whatever you like. You can also raise the MouseEvent or self...
+            print("Scene Mouse Release detected") # do whatever selfmade code
+
+            # raise whatever you like. You can also raise the MouseEvent or self or nothing...
             self.message_in_a_bottle.emit("scene click released")
            
+Important: Don't raise the same signal in the connected method - as that signal is connected to the method, it is calling itself, an endless loop.
 
-Later, in the "real code", you can connect your selfmade signals to whatever method you
-like - as long as they are sent via "emit" so that others can get them.     
+Later, in the "real code", you can connect your selfmade signals to a method you
+like - as long as they are sent out of the class via "emit", others can get them.     
        
 
 
