@@ -1,0 +1,59 @@
+Some signals are missing from some widgets, especially from QGraphicsScene. That's annoying if you want, for example, to get a mouse click.
+Those signals are there, prepared, but not implemented for whatever reason.
+
+I managed to get it working like this. Copy and paste to source code editor for readability.
+
+    # necessary imports....
+    import sys
+    from PyQt5 import QtCore
+    from PyQt5.QtWidgets import QApplication
+    from PyQt5.QtWidgets import QDialog, QGraphicsScene, QGraphicsView, QGraphicsRectItem
+    from PyQt5.QtCore import QRectF, QObject
+
+    # get my pyqt5designer made gui over here
+    from monster_editor import Ui_Dialog as monstergui
+
+
+    # add a click event to QGraphicsScene
+    # make your own class that contains the wanted event
+    class myGraphicsScene(QGraphicsScene):
+        item_clicked = QtCore.pyqtSignal(object) # click signal
+        raise_alert = QtCore.pyqtSignal(object) # custom selfmade signal
+
+        # initialize with parent
+        def __init__(self, parent = None):
+            super(myGraphicsScene, self).__init__(parent)
+
+            # connect mouse click with my own method
+            # mouseReleaseEvent is one of those "prepared but not implemented" signals
+            self.item_clicked.connect(self.mouseReleaseEvent)
+
+        # define my own mouse release method
+        def mouseReleaseEvent(self, MouseEvent):
+            # the "prepared but not implemented" method mouseReleaseEvent gets automatically
+            # [some details about cursor position and family](https://doc-snapshots.qt.io/qtforpython/PySide2/QtGui/QMouseEvent.html). I call it MouseEvent.
+            print("Scene Mouse Release detected") # do some selfmade code
+            # raise whatever you like. You can also raise the MouseEvent or self...
+            self.raise_alert.emit("scene click released")
+           
+
+Later, in the "real code", you can connect your selfmade signals to whatever method you
+like - as long as they are sent via "emit" so that others can get them.     
+       
+
+
+# define Monster data edit dialog
+class MonsterData(QDialog):
+    def __init__(self, parent = None):
+        super(MonsterData, self).__init__(parent)
+
+        self.ui = monstergui()
+        self.ui.setupUi(self)
+       
+        # initialize monster picture
+        self.scene_monpic = myGraphicsScene() #use my graphicsscene, not the original one
+        self.ui.graphicsView.setScene(self.scene_monpic)
+        self.scene_monpic.raise_alert.connect(self.update_monsterpic)
+        
+    def update_monsterpic(self):
+        print("arrived after the click event")
