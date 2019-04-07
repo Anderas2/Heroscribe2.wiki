@@ -22,11 +22,11 @@ I use here the "prepared but not implemented" method `mouseReleaseEvent`. It get
         item_clicked = QtCore.pyqtSignal(object) # click signal
         raise_alert = QtCore.pyqtSignal(object) # custom selfmade signal
 
-        # initialize with parent
+        # initialize selfmade class with parent
         def __init__(self, parent = None):
             super(myGraphicsScene, self).__init__(parent)
 
-            # connect mouse click with my own method
+            # connect mouse click with my own method.
             # mouseReleaseEvent is one of those "prepared but not implemented" signals
             self.item_clicked.connect(self.mouseReleaseEvent)
 
