@@ -4,7 +4,9 @@ Those signals are there, prepared, but not implemented for whatever reason.
 I managed to get it working like this. Copy and paste to source code editor for readability.
 
 I use here the "prepared but not implemented" method `mouseReleaseEvent`. It gets automatically
-[some details about cursor position and family](https://doc-snapshots.qt.io/qtforpython/PySide2/QtGui/QMouseEvent.html). I call it MouseEvent in my code. [There is a list of them under "protected functions" in the QWidget documentation](https://doc.qt.io/qt-5/qwidget.html#protected-functions).
+[some details about cursor position and family](https://doc-snapshots.qt.io/qtforpython/PySide2/QtGui/QMouseEvent.html). I call this object MouseEvent in my code. 
+
+There is a list of available events under ["protected functions" in the QWidget documentation](https://doc.qt.io/qt-5/qwidget.html#protected-functions).
 
     # necessary imports....
     import sys
