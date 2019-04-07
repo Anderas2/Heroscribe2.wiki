@@ -3,6 +3,9 @@ Those signals are there, prepared, but not implemented for whatever reason.
 
 I managed to get it working like this. Copy and paste to source code editor for readability.
 
+I use here the "prepared but not implemented" method `mouseReleaseEvent`. It gets automatically
+[some details about cursor position and family](https://doc-snapshots.qt.io/qtforpython/PySide2/QtGui/QMouseEvent.html). I call it MouseEvent in my code.
+
     # necessary imports....
     import sys
     from PyQt5 import QtCore
@@ -30,8 +33,6 @@ I managed to get it working like this. Copy and paste to source code editor for 
 
         # define my own mouse release method
         def mouseReleaseEvent(self, MouseEvent):
-            # the "prepared but not implemented" method mouseReleaseEvent gets automatically
-            # [some details about cursor position and family](https://doc-snapshots.qt.io/qtforpython/PySide2/QtGui/QMouseEvent.html). I call it MouseEvent.
             print("Scene Mouse Release detected") # do some selfmade code
             # raise whatever you like. You can also raise the MouseEvent or self...
             self.raise_alert.emit("scene click released")
