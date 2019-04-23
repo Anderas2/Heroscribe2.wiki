@@ -67,7 +67,7 @@ Then, some quests contain special monsters. If a mini-monsterstatline shall be a
     <monsterstat name="Monster Lych" attack="3" defend="4" move="10" body="5" mind="4"  heroscribe_symbol_id="my_icon_id" />
 
 Finally, each quest in heroquest has a "wandering monster". It defines what will attack you when you draw the wrong treasure card. It can be text, it can contain one or several monsters...
-usually, the icon is displayed and next to it there is the monster name as text. So I thought of having it like this:
+usually, the icon is displayed and next to it there is the monster name as text. So this would make three goblins and a text as wandering monster:
 
     <wanderingmonster text="Ollar's ghost appears and laughs at you, then three goblins attack"> 
     <monster id="Goblin" />
