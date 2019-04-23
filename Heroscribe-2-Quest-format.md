@@ -9,6 +9,7 @@ It starts with a generic xml header
 The quest-2.0.dtd will define in detail what tags can be used.
 
 The content is structured as follows:
+
     <quest >
     <board>...</board>
     <subtitle></subtitle>
