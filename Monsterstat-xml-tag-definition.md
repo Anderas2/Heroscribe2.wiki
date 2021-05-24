@@ -38,8 +38,9 @@ All of the values are case insensitive, except for the name, special rule and th
 
 ### Attack and defense
 `attack` and `defend` stats.
-These are mandatory.
-Give a number and the model will use that many white dice to roll. You can also use some of the customized german dice, if you do so you can define them like `attack="WWBGO"` . Every letter stands for one die; so here you have two white, one black, one green and one orange die. Today we have these dice defined:
+These are mandatory. Standard is to use numbers: `attack=3`, `defense=4`. Give a number and the model will use that many white dice to roll.
+
+You can also use some of the customized german dice, if you do so you can define them like `attack="WWBGO"` . Every letter stands for one die; so here you have two white, one black, one green and one orange die. Today we have these dice defined:
 
 * G or g for green
 * W or w for white
@@ -48,6 +49,8 @@ Give a number and the model will use that many white dice to roll. You can also 
 * P or p for purple
 * O or o for orange (the newer definition)
 * Y or y for yellow
+
+On the monster card, those colored dice will be represented by colored cubes. Standard white attack dice will be represented by a number, except if the user specifically chooses the symbol style.
 
 ### Body
 `body="5"` will assign 5 Body Points to the model. If missing, the model will have one body point.
@@ -127,3 +130,15 @@ Tags used today are:
 Green, Undead, Chaos, Demon, Human, Special, Ogre, Sorcerer, Hero, Ice, Boss, Man-at-Arms, Elf, Beast, Soldier, Dragon, Golem, Skaven, Troll, Dwarf, Base, KK, Rotlw, ATOH, WOM (or woz), BQP, DarkCompany, EQP.
 
 Feel free to invent any tag you like - just remember that a tag that you use only once is not a great help.
+
+'card style=""': can be EU (white frame, everything represented by text; ICTClearface as headline); US (no frame, brown card, romic as headline, Monster stats in a row of white boxes). After "EU" or "US", you can add more format styles with a semicolon as separator:
+
+* "boxes" forces the use of stat line boxes from the US style cards
+* "us_headline" forces the use of romic even on EU cards.
+* "eu_headline" forces the use of ICTClearface even on US cards.
+* "rules" puts the any special rules under the stat line (original cards are empty there; rules are in the quest book only)
+* "die_symbols" puts the dice as little cube symbols into the stat line instead of a number. This fits nicely if the german colored dice are used here and there.
+* "min_symbols" forces a heart instead of BP and a blue diamond instead of MP everywhere
+* "med_symbols" forces additionally a "no wizard" symbol instead of "may not be used by the wizard"; likewise it brings "no elf", "no dwarf", "no barbarian" symbols and also the "elf only", "barbarian only", "wizard only" and "dwarf only" symbols. It also replaces any occasion of "Discard this card after use" with a symbol. This is recommended.
+* "max_symbols" forces addtionally a range symbol on every card that has a range mentioned. Range symbols are self, adjacent, diagonally adjacent, extended, ranged and magic range. If it is an equipment card, it adds also two hands instead of "May not be used with a shield" and one hand on every other card. This is _not_ recommended as it forces too much look-up by the players. 
+
