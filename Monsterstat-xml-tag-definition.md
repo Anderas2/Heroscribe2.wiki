@@ -77,8 +77,8 @@ Possible values for these are: "Skull" for the skull,
 
 `at_dmg_type=""` Some effects deal "fire" damage or "ice" or "poison" damage. Completely optional, not taken into account anywhere except on some game cards ("this potion heals 2 BP of damage from poison"). If you want to put a keyword here, "fire", "ice", "air", "magic" and "poison" are good choices.
 
- `at_reroll=""` Some models can reroll certain results. This is not yet implemented.
-if it will be implemented, it can have those values. "a" meaning one die, "all" meaning all dice meeting the condition.
+ `at_reroll=""` Some models can reroll certain results. This is not yet implemented in the questimator.
+if it will be implemented, it can have the values below. "a" meaning one die, "all" meaning all dice meeting the condition.
 
 * reroll a success
 * reroll a mishap
@@ -94,8 +94,8 @@ if it will be implemented, it can have those values. "a" meaning one die, "all" 
 * reroll all walruses
 * reroll all dice
 
-`at_options=""` If omitted, the model can deal a normal attack. Possible options are **"diagonal"**, **"ranged"** (both implemented); "spells", "gang", "steal" (not yet implemented).
-The effects of **diagonal** and **ranged** are depending on the room geometry and the number of monsters in the room. Generally they allow more monsters to attack during each turn.
+`at_options=""` If omitted, the model can deal a normal attack. Possible options are **"diagonal"**, **"ranged"** (both implemented); "spells", "gang", "steal" are standard options which are not yet implemented in the questimator; or you can put a free text.
+The effects of **diagonal** and **ranged** are depending on the room geometry and the number of monsters in the room. Generally they allow more monsters to attack during each turn. All those rules will appear on the monster card.
 
 ### Defending Model options
 `de_options=""` if omitted, the model defends normally. Possible options are "Master", "Guardian", "Phalanx", "immune".
@@ -104,21 +104,22 @@ The effects of **diagonal** and **ranged** are depending on the room geometry an
 
 **guardian** If two or more defense dice show the right symbol, all damage is negated.
 
-**phalanx** If two or more models with this keyword are in the same room and fight on the same side and the room allows for sufficient many parallel attacks, then they each get one white defense die more. This assumes that the controlling player is intelligent enough to use this rule to the max. **not yet implemented**
+**phalanx** If two or more models with this keyword are in the same room and fight on the same side and the room allows for sufficient many parallel attacks, then they each get one white defense die more. This assumes that the controlling player is intelligent enough to use this rule to the max. **not yet implemented in the questimator**
 
-**"immune:"** and then "fire", "ice", "magic"... all the stuff you can put into at_dmg_type; separated by comma. You can also put "all" and achieve that this monster cannot be killed. As this is unfair, you can add a comma and "except:". The list that follows will be used normally. Example: `immune:all, except:magic` makes a model that can be hurt only by magic. **not yet implemented**
+**"immune:"** and then "fire", "ice", "magic"... all the stuff you can put into at_dmg_type; separated by comma. You can also put "all" and achieve that this monster cannot be killed. As this is unfair, you can add a comma and "except:". The list that follows will be used normally. Example: `immune:all, except:magic` makes a model that can be hurt only by magic. **not yet implemented in the questimator**
 
 
-`de_reroll=""` if the roll for defense has a reroll option, put it here. Same options as at_reroll. **not yet implemented**
+`de_reroll=""` if the roll for defense has a reroll option, put it here. Same options as at_reroll. 
 
 ### other options
- `list_of_spells=""` If the monster attacks with at_options "spells", then here is the place to put a comma separated list of spell IDs. The spells will be shown in the Monster statline. 
+ `list_of_spells=""` If the monster attacks with at_options "spells", then here is the place to put a comma separated list of spell IDs. The spells will be shown in the Monster statline; at the end of a quest book and on the monster card. 
 
 For simulation purposes, those spells will be used by the questimator in the order of their damage potential, descending.  **simulation not yet implemented**
 
 
-`specialrule=""` This represents a free text that you an use to describe the special rules of your monster. It will be used in the monster chart at the end of the quest book and directly in the quest text.
+`specialrule=""` This represents a free text that you an use to describe the special rules of your monster. It will be used in the monster chart at the end of the quest book, on the monster card and directly in the quest text.
 
+`image=""` An image, choosen by name from a list of images. If it does not exist, the user is asked if he wants to upload one image for his card. Displayed only on the monster card. Traditional Heroquest monster images have colorful comic style and 4:3 format.
 
  `tags=""` put as many comma separated tags here as you like. This helps filtering the monster list in the editor; it also helps targeting for some ingame effects (_"Undead models are immune to this spell"_)
 Tags used today are: 
